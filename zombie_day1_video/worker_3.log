@@ -8,3 +8,8 @@ Branch: arena/c75118c2-reek (fixed session branch; fast-forwarded from arena/081
 - row 77 | beat09m02.png | PASS (attempt 1: low angle through empty jagged window frame, glass shards on pavement, tipped shelf inside)
 - row 78 | beat09m03.png | PASS (attempt 1: straight-on pharmacy aisle, untouched vitamins/bandages, bare central gap, knocked-over floor display)
 - row 79 | beat09m04.png | PASS (attempt 1: close-up protagonist stick arms & dot hands sweeping white antibiotic cartons & bandages into open backpack)
+
+## Batch 2 (rows 80–85 — in progress; paused at 10-image turn cap)
+- row 80 | beat09m05.png | PASS (attempt 1: macro open backpack with white antibiotic cartons & small photo of sister in mustard-yellow jumper + child)
+- row 81 | beat09m06.png | PASS (attempt 1: infected woman behind pharmacy counter with shopping basket hooked on stick arm, blank white dot eyes, counter lamp)
+- rows 82–85 (beat09m07–10) | PENDING next turn (hit 10 image generations/turn cap)
