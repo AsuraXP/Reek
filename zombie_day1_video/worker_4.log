@@ -1,0 +1,10 @@
+Worker 4 frame generation log
+Batch 1 — assigned rows 111–116 (2026-11-28 UTC)
+QC: all six files are valid non-empty PNGs at 1376×768 and were visually inspected for moment match, camera/composition shift, continuity, and text artifacts. No lettering was required in this batch; no mirrored or garbled text found.
+- beat12m07: PASS — rail-grip close-up; hands release; no extra lettering.
+- beat12m08: PASS — carts turning away from closed bridge; wide road/bridge composition.
+- beat13m01: PASS — dusk garage facade grid; exactly one fourth-floor window lit.
+- beat13m02: PASS — office entry establishes desk, chair, window, bulb, concrete structure, and protagonist.
+- beat13m03: PASS — centered office view; protagonist looking around with bags down.
+- beat13m04: PASS — desk braced at door and taped window shown in a distinct two-part composition.
+No declared exceptions.
