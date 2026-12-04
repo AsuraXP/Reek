@@ -1,0 +1,8 @@
+# rendered frames & look-check sheets (regenerate: bash render_all.sh) — ~330 MB, kept out of Git
+frames/
+stills/
+# intermediate audio (regenerate: python3 audio.py && python3 mix.py ...)
+mix.wav
+mix_raw.wav
+work/*.wav
+work/render.log

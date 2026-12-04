@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import './main.js';
+const params = new URLSearchParams(location.search);
+let pending = Number(params.get('f') || 5);
+const tryRender = (f) => {
+  pending = f;
+  if (window.ready && window.renderFrame) {
+    window.renderFrame(f);
+  }
+};
+window.addEventListener('message', (ev) => {
+  if (ev.data && ev.data.type === 'renderFrame') tryRender(Number(ev.data.frame) || 0);
+});
+const waitReady = setInterval(() => {
+  if (window.ready && window.renderFrame) {
+    clearInterval(waitReady);
+    window.renderFrame(pending);
+  }
+}, 50);
+</script>
+</body>
+</html>

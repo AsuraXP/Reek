@@ -1,0 +1,171 @@
+{
+ "duration": 39.627755,
+ "frames30": 1189,
+ "source": "silence-align (cost 0.84)",
+ "segments": [
+  [
+   0.12678,
+   3.896531
+  ],
+  [
+   4.289388,
+   5.971315
+  ],
+  [
+   6.577755,
+   10.344626
+  ],
+  [
+   10.645918,
+   12.022154
+  ],
+  [
+   12.400091,
+   15.064354
+  ],
+  [
+   15.415102,
+   16.362834
+  ],
+  [
+   16.825714,
+   17.616213
+  ],
+  [
+   17.913991,
+   18.498005
+  ],
+  [
+   18.857506,
+   19.317574
+  ],
+  [
+   19.58263,
+   22.876485
+  ],
+  [
+   23.251156,
+   24.487256
+  ],
+  [
+   24.73483,
+   25.356259
+  ],
+  [
+   25.663787,
+   28.700612
+  ],
+  [
+   29.070385,
+   30.092925
+  ],
+  [
+   30.485374,
+   31.798073
+  ],
+  [
+   32.13712,
+   33.759932
+  ],
+  [
+   34.079932,
+   35.748934
+  ],
+  [
+   36.15102,
+   39.414943
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "A twenty-five-foot wave of molasses swallowed a Boston street.",
+   "s": 0.127,
+   "e": 3.897
+  },
+  {
+   "text": "January nineteen nineteen.",
+   "s": 4.289,
+   "e": 5.971
+  },
+  {
+   "text": "A giant tank in the North End held two point three million gallons.",
+   "s": 6.578,
+   "e": 10.345
+  },
+  {
+   "text": "It leaked from day one,",
+   "s": 10.646,
+   "e": 12.022
+  },
+  {
+   "text": "so the company painted it brown to hide the drips.",
+   "s": 12.4,
+   "e": 15.064
+  },
+  {
+   "text": "Folks complained.",
+   "s": 15.415,
+   "e": 16.363
+  },
+  {
+   "text": "The company said,",
+   "s": 16.826,
+   "e": 17.616
+  },
+  {
+   "text": "trust us.",
+   "s": 17.914,
+   "e": 18.498
+  },
+  {
+   "text": "You see,",
+   "s": 18.858,
+   "e": 19.318
+  },
+  {
+   "text": "the steel was too thin \u2014 a balloon one breath past its limit.",
+   "s": 19.583,
+   "e": 22.876
+  },
+  {
+   "text": "One warm afternoon,",
+   "s": 23.251,
+   "e": 24.487
+  },
+  {
+   "text": "it burst,",
+   "s": 24.735,
+   "e": 25.356
+  },
+  {
+   "text": "and the syrup raced downhill at thirty-five miles an hour.",
+   "s": 25.664,
+   "e": 28.701
+  },
+  {
+   "text": "Twenty-one died,",
+   "s": 29.07,
+   "e": 30.093
+  },
+  {
+   "text": "a hundred and fifty were hurt.",
+   "s": 30.485,
+   "e": 31.798
+  },
+  {
+   "text": "The company blamed anarchists.",
+   "s": 32.137,
+   "e": 33.76
+  },
+  {
+   "text": "The court blamed cheap steel,",
+   "s": 34.08,
+   "e": 35.749
+  },
+  {
+   "text": "and old-timers swore they could smell molasses for decades.",
+   "s": 36.151,
+   "e": 39.415
+  }
+ ]
+}

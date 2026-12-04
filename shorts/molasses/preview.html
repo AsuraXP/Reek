@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Boston Molasses Flood (1919) — Preview</title>
+<style>
+  :root { --bg: #0e141b; --card: #16202b; --border: #263547; --text: #ecf2f8; --muted: #93a7bd; --accent: #f3c14b; --blue: #52a5e8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  .wrap { min-height: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; padding: 20px; }
+  .phone {
+    position: relative; width: min(390px, 92vw); aspect-ratio: 9 / 16;
+    background: #000; border-radius: 24px; overflow: hidden;
+    border: 2px solid var(--border); box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .phone video, .phone iframe { width: 100%; height: 100%; border: 0; display: block; object-fit: contain; background: #000; }
+  .panel { width: min(460px, 94vw); background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { margin: 0; font-size: 20px; line-height: 1.25; }
+  .sub { font-size: 13px; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    appearance: none; border: 1px solid var(--border); background: #1d2a38; color: var(--text);
+    padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn.active { background: var(--accent); color: #161616; border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    appearance: none; border: 1px solid var(--border); background: #121a23; color: var(--muted);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+  }
+  .chip:hover { color: var(--text); border-color: var(--blue); }
+  .scrubber { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #111922; border-radius: 12px; border: 1px solid var(--border); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .script { font-size: 13.5px; line-height: 1.55; color: #dbe6f2; background: #111922; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); white-space: pre-line; }
+  .qa-img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+  .hidden { display: none !important; }
+  .notice { position: absolute; left: 12px; right: 12px; bottom: 14px; padding: 10px 12px; border-radius: 12px; background: rgba(243,193,75,0.96); color: #161616; font-size: 12.5px; font-weight: 600; line-height: 1.35; text-align: center; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phone">
+    <video id="vid" src="final/The-Boston-Molasses-Flood-1919.mp4" controls playsinline preload="metadata"></video>
+    <iframe id="webgl" class="hidden" title="Live 3D WebGL Frame"></iframe>
+    <img id="qaview" class="hidden" src="final/qa_sheet.jpg" alt="QA Contact Sheet" style="width:100%;height:100%;object-fit:contain;background:#0a0f14;">
+    <div id="vnotice" class="notice hidden">Final MP4 not found on the server yet (render in progress) — showing the Live 3D Scene instead.</div>
+  </div>
+
+  <div class="panel">
+    <div>
+      <h1>The Boston Molasses Flood (1919)</h1>
+      <div class="sub">1080×1920 · 30 fps · 39.63s · 10 shots</div>
+    </div>
+
+    <div>
+      <div class="sub" style="margin-bottom:6px;">Download</div>
+      <div class="dl">
+        <a id="dlBtn" class="btn dl-btn" href="final/The-Boston-Molasses-Flood-1919.mp4?download=1" download="The-Boston-Molasses-Flood-1919.mp4" target="_blank" rel="noopener">⬇ Download MP4</a>
+        <button id="dlBlob" class="btn alt-btn" title="Fetches the whole file into memory, then saves it. Use this if the button above does nothing.">Alternate download (if the button above is blocked)</button>
+      </div>
+      <div class="dl-row" style="margin-top:8px;">
+        <input id="dlUrl" class="dl-url" readonly value="" aria-label="Direct download link">
+        <button id="dlCopy" class="btn">Copy link</button>
+      </div>
+      <div id="dlStatus" class="sub" style="margin-top:6px; min-height:1em;"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="btn active" data-mode="video">Final Video (MP4)</button>
+      <button class="btn" data-mode="webgl">Live 3D Scene</button>
+      <button class="btn" data-mode="qa">QA Sheet</button>
+    </div>
+
+    <div>
+      <div class="sub" style="margin-bottom:6px;">Jump to shot</div>
+      <div class="chips" id="shots"></div>
+    </div>
+
+    <div id="webgl-controls" class="scrubber hidden">
+      <div class="row">
+        <span>3D Frame: <strong id="flabel">5</strong> / 1188</span>
+        <span class="sub" id="shot-label">hook</span>
+      </div>
+      <input id="fslider" type="range" min="0" max="1188" value="5">
+    </div>
+
+    <div class="script">A twenty-five-foot wave of molasses swallowed a Boston street.
+January nineteen nineteen. A giant tank in the North End held two point three million gallons.
+It leaked from day one, so the company painted it brown to hide the drips.
+Folks complained. The company said, trust us.
+You see, the steel was too thin — a balloon one breath past its limit.
+One warm afternoon, it burst, and the syrup raced downhill at thirty-five miles an hour.
+Twenty-one died, a hundred and fifty were hurt.
+The company blamed anarchists. The court blamed cheap steel, and old-timers swore they could smell molasses for decades.</div>
+  </div>
+</div>
+
+<script>
+const SHOTS = [
+  { id: 'hook',      label: '1. Hook — the wave',        f: 60,  t: 2.0 },
+  { id: 'tank',      label: '2. The tank',               f: 220, t: 7.3 },
+  { id: 'leaks',     label: '3. Leaks & brown paint',    f: 400, t: 13.3 },
+  { id: 'complain',  label: '4. "Trust us"',             f: 520, t: 17.3 },
+  { id: 'steel',     label: '5. Too-thin steel',         f: 620, t: 20.7 },
+  { id: 'burst',     label: '6. It burst',               f: 746, t: 24.9 },
+  { id: 'flood',     label: '7. Downhill at 35 mph',     f: 810, t: 27.0 },
+  { id: 'aftermath', label: '8. Aftermath',              f: 910, t: 30.3 },
+  { id: 'court',     label: '9. The court',              f: 1035, t: 34.5 },
+  { id: 'coda',      label: '10. The smell',             f: 1140, t: 38.0 },
+];
+
+const vid = document.getElementById('vid');
+const webgl = document.getElementById('webgl');
+const qaview = document.getElementById('qaview');
+const wc = document.getElementById('webgl-controls');
+const fslider = document.getElementById('fslider');
+const flabel = document.getElementById('flabel');
+const slabel = document.getElementById('shot-label');
+let mode = 'video';
+let webglLoaded = false;
+let vidErrored = false;
+const vnotice = document.getElementById('vnotice');
+const selectMode = (m) => { const b = document.querySelector(`.tabs .btn[data-mode="${m}"]`); if (b) b.click(); };
+// Graceful fallback while the MP4 is (re)being rendered: show a notice and switch to the Live 3D tab.
+vid.addEventListener('error', () => {
+  vidErrored = true;
+  vnotice.classList.remove('hidden');
+  selectMode('webgl');
+});
+vid.addEventListener('loadedmetadata', () => { vidErrored = false; vnotice.classList.add('hidden'); });
+document.querySelector('.tabs .btn[data-mode="video"]').addEventListener('click', () => { if (vidErrored) vid.load(); });
+
+function sendFrame(f) {
+  flabel.textContent = String(f);
+  fslider.value = String(f);
+  const s = SHOTS.slice().reverse().find(x => f >= x.f) || SHOTS[0];
+  slabel.textContent = s.label;
+  if (webglLoaded && webgl.contentWindow) {
+    webgl.contentWindow.postMessage({ type: 'renderFrame', frame: f }, '*');
+  }
+}
+
+document.querySelectorAll('.tabs .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll('.tabs .btn').forEach(b => b.classList.toggle('active', b === btn));
+    vid.classList.toggle('hidden', mode !== 'video');
+    webgl.classList.toggle('hidden', mode !== 'webgl');
+    qaview.classList.toggle('hidden', mode !== 'qa');
+    wc.classList.toggle('hidden', mode !== 'webgl');
+    if (mode !== 'video') vid.pause();
+    if (mode === 'webgl' && !webglLoaded) {
+      webgl.src = 'web/viewer.html?f=' + encodeURIComponent(fslider.value);
+      webgl.addEventListener('load', () => { webglLoaded = true; sendFrame(Number(fslider.value)); }, { once: true });
+    }
+  });
+});
+
+const shotsEl = document.getElementById('shots');
+for (const s of SHOTS) {
+  const c = document.createElement('button');
+  c.className = 'chip';
+  c.textContent = s.label;
+  c.addEventListener('click', () => {
+    if (mode === 'video') {
+      vid.currentTime = s.t;
+      vid.play().catch(() => {});
+    } else if (mode === 'webgl') {
+      sendFrame(s.f);
+    }
+  });
+  shotsEl.appendChild(c);
+}
+
+fslider.addEventListener('input', () => sendFrame(Number(fslider.value)));
+
+// ---- Download helpers (relative URL -> resolves against whatever host the preview is served from) ----
+const MP4_FILE = 'The-Boston-Molasses-Flood-1919.mp4';
+const dlStatus = document.getElementById('dlStatus');
+const dlUrl = document.getElementById('dlUrl');
+const dlAbs = new URL('final/' + MP4_FILE + '?download=1', location.href).href;
+dlUrl.value = dlAbs;
+dlUrl.addEventListener('click', () => dlUrl.select());
+
+document.getElementById('dlBtn').addEventListener('click', () => { dlStatus.textContent = 'Downloading… if nothing happens, try “Alternate download”.'; });
+
+document.getElementById('dlCopy').addEventListener('click', async () => {
+  dlUrl.select();
+  try { await navigator.clipboard.writeText(dlAbs); dlStatus.textContent = 'Link copied to clipboard.'; }
+  catch (e) { const ok = document.execCommand('copy'); dlStatus.textContent = ok ? 'Link copied to clipboard.' : 'Press Ctrl/Cmd+C to copy the selected link.'; }
+});
+
+document.getElementById('dlBlob').addEventListener('click', async () => {
+  try {
+    dlStatus.textContent = 'Fetching 32.6 MB… please wait.';
+    const r = await fetch('final/' + MP4_FILE, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = MP4_FILE;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    dlStatus.textContent = 'Saved ' + (blob.size / 1048576).toFixed(1) + ' MB (' + MP4_FILE + ').';
+  } catch (e) { dlStatus.textContent = 'Download failed: ' + e.message + ' — copy the direct link below instead.'; }
+});
+</script>
+</body>
+</html>
